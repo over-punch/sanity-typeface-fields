@@ -2,11 +2,11 @@
 
 [![npm version](https://img.shields.io/npm/v/@overpunch/sanity-typeface-fields.svg)](https://www.npmjs.com/package/@overpunch/sanity-typeface-fields)
 [![license: MIT](https://img.shields.io/npm/l/@overpunch/sanity-typeface-fields.svg)](#license)
-[![sanity: v3 – v6](https://img.shields.io/badge/sanity-v3%20%E2%80%93%20v6-f03e2f.svg)](#compatibility)
+[![sanity: v6 – v7](https://img.shields.io/badge/sanity-v6%20%E2%80%93%20v7-f03e2f.svg)](#compatibility)
 
 Standalone Sanity field definitions for typeface documents. Import individual fields and drop them into any schema group — no opinion about document structure.
 
-Each export is a ready-made field you spread into your own `typeface` document. There is no plugin to register and no required document shape: take only the fields you want, place them in whatever order or fieldset you like, and query the values directly with GROQ. It ships as ESM + CJS with TypeScript types and a tested state-field factory.
+Each export is a ready-made field you spread into your own `typeface` document. There is no plugin to register and no required document shape: take only the fields you want, place them in whatever order or fieldset you like, and query the values directly with GROQ. It ships as ESM with TypeScript types and a tested state-field factory.
 
 ## How the fields fit together
 
@@ -201,11 +201,14 @@ Foundries that previously stored the list as a `metadata` row keyed "Languages" 
 
 ## Compatibility
 
-Supports **Sanity Studio v3, v4, v5 and v6** from a single build.
+Supports **Sanity Studio v6 (6.27 or later) and v7** from a single build.
 
 | Package | Supported range |
 |---|---|
-| `sanity` | `>=3 <7` (Studio v3 – v6) |
+| `sanity` | `^6.27.0 \|\| ^7.0.0` (Studio v6.27 – v7) |
+| Node.js | `>=22.12` |
+
+Studios on v3 – v5 can stay on `1.3.1`.
 
 ### Why this package needs no compatibility shim
 
@@ -215,15 +218,15 @@ Sibling packages in this suite (`sanity-key-value-input`, `sanity-nested-object-
 - **`@sanity/icons` v5** removed every named `*Icon` export.
 - Both still *declare* the removed names in their `.d.ts`, typed `never` — so a named import type-checks, compiles, and only then fails at runtime.
 
-**None of that applies here.** This package exports plain JavaScript field-definition objects and renders no UI, so it imports **no `@sanity/ui` and no `@sanity/icons` symbol at all** — neither is even a peer dependency. There is nothing for those breaking changes to break, which is why `sanity: >=3 <7` is the only peer it declares.
+**None of that applies here.** This package exports plain JavaScript field-definition objects and renders no UI, so it imports **no `@sanity/ui` and no `@sanity/icons` symbol at all** — neither is even a peer dependency. There is nothing for those breaking changes to break, which is why `sanity: ^6.27.0 || ^7.0.0` is the only peer it declares.
 
 ### Verification status
 
-v3 – v6 support is established by the single `sanity` peer range, green builds, and the [Vitest suite](#testing) covering `createStateField`. Beyond that, these fields are in use in **three in-house Studios**. They have **not** been broadly tested in a running Sanity 6 Studio outside those. Please [open an issue](https://github.com/over-punch/sanity-typeface-fields/issues) if you hit a version-specific problem.
+v6 – v7 support is established by the single `sanity` peer range, green builds, and the [Vitest suite](#testing) covering `createStateField`. Beyond that, these fields are in use in **three in-house Studios**. They have **not** been broadly tested in a running Sanity 6 or 7 Studio outside those. Please [open an issue](https://github.com/over-punch/sanity-typeface-fields/issues) if you hit a version-specific problem.
 
 ### Packaging
 
-- Ships **ESM** (`dist/index.mjs`) and **CJS** (`dist/index.js`) with bundled **TypeScript types** (`dist/index.d.ts`).
+- Ships **ESM only** (`dist/index.js`) with bundled **TypeScript types** (`dist/index.d.ts`).
 - `sanity` is `external` in the build — your Studio's copy is used; nothing is bundled.
 - No runtime dependencies of its own.
 
